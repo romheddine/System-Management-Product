@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>system managment</title>
+</head>
+
+<body>
+    <div class="crud">
+        <h1>system managment product</h1>
+        <p>Create <span>.</span> Read <span>.</span> Update <span>.</span> Delete <span>.</span> Search</p>
+    </div>
+
+    <div class="container">
+        <main class="main">
+            <p>New product</p>
+            <div class="inputs">
+                <input type="text" placeholder="Title" id="titel">
+                <div class="inputone">
+                    <input onkeyup="getTotal()" type="number" placeholder="price" id="price">
+                    <input onkeyup="getTotal()" type="number" placeholder="taxes" id="taxes">
+                </div>
+                <div class="inputtwo">
+                    <input onkeyup="getTotal()" type="number" placeholder="ads" id="ads">
+                    <input onkeyup="getTotal()" type="number" placeholder="discount" id="discount">
+                </div>
+                <div class="totall">
+                    <span id="label">TOTAL</span>
+                    <span id="total"></span>
+                </div>
+                <input type="number" placeholder="count" id="count">
+                <input type="text" placeholder="category" id="category">
+                <div>
+                    <button id="create">Create</button>
+                </div>
+            </div>
+        </main>
+        <div class="container2">
+            <nav class="navbar">
+                <div class="s">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input onkeyup="searchData(this.value)" type="search" placeholder="Search" id="search">
+                </div>
+                <div class="b">
+                    <button onclick="searchpro(this.id)" id="Stitel">By title</button>
+                    <button onclick="searchpro(this.id)" id="Scategory">By category</button>
+                </div>
+            </nav>
+            <button onclick="supr()" id="deleteAll" class="hide">Delete All</button>
+            <div class="table">
+                <div class="table-scroll">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>TITLE</th>
+                            <th>PRICE</th>
+                            <th>TAXES</th>
+                            <th>ADS</th>
+                            <th>DISCOUNT</th>
+                            <th>TOTAL</th>
+                            <th>CATEGORY</th>
+                            <th>UPDATE</th>
+                            <th>DELETE</th>
+                        </tr>
+                        <tbody id="tbody">
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js.js"></script>
+</body>
+
+</html>

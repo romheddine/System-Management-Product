@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap');
+
+:root {
+  /* ===== الخط ===== */
+  --font-main: 'Cairo', sans-serif;   /* خط الصفحة كلها: العناوين والحقول والجدول والأزرار */
+
+  /* ===== الخلفيات ===== */
+  --bg-page: #0f172a;             /* خلفية الصفحة كلها */
+  --bg-input: #0f172a;            /* خلفية حقول الإدخال (input) */
+  --bg-card: #1e293b;             /* خلفية البطاقات الثلاث (الإضافة، البحث، الجدول) */
+  --bg-table-head: #334155;       /* خلفية رأس الجدول */
+  --bg-table-row-alt: #172033;    /* الصفوف الزوجية في الجدول */
+  --bg-btn-secondary: #334155;    /* زر Search By Category */
+
+  /* ===== الحواف ===== */
+  --border-card: #334155;         /* حواف البطاقات */
+
+  /* ===== النصوص ===== */
+  --text-main: #e2e8f0;           /* النص الرئيسي: العنوان ومحتوى الجدول */
+  --text-table-head: #cbd5e1;     /* عناوين أعمدة الجدول */
+  --text-muted: #94a3b8;          /* النص الثانوي: العنوان الفرعي وعنوان بطاقة الإضافة */
+  --text-placeholder: #64748b;    /* placeholder داخل الحقول */
+  --text-input: #ffffff;          /* النص الذي يكتبه المستخدم في الحقول */
+
+  /* ===== الأخضر ===== */
+  --green-main: #22c55e;          /* زر Create وزر Search By Title وحد الحقل عند التركيز (focus) */
+  --green-hover: #16a34a;         /* hover للأزرار الخضراء */
+  --green-text-on-btn: #052e16;   /* النص داخل الأزرار الخضراء */
+
+  /* ===== خانة Total ===== */
+  --total-empty-bg: #dc2626;      /* خلفية Total عندما تكون فارغة */
+  --total-filled-bg: #14532d;     /* خلفية Total بعد حساب القيمة */
+  --total-filled-border: #22c55e; /* حد Total بعد حساب القيمة */
+  --total-label: #86efac;         /* كلمة Total */
+  --total-value: #bbf7d0;         /* رقم المجموع */
+  --table-total-text: #86efac;    /* عمود total في الجدول */
+
+  /* ===== أزرار الجدول ===== */
+  --orange-update: #f59e0b;       /* أيقونة التعديل (update) */
+  --red-delete: #ef4444;          /* أيقونة الحذف (delete) */
+}
+*{
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-main);
+}
+body{
+    width: 100%;
+    background: var(--bg-page);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* header */
+.crud{
+    text-align: center;
+    padding: 10px;
+    height: 100px;
+    position: fixed;
+    z-index: 1000;
+    h1{
+        text-transform: uppercase;
+        color: var(--text-main);
+        letter-spacing: 3px;
+    }
+    p{
+        font-size: 18px;
+        color: var(--text-muted);
+    }
+    span{
+        vertical-align: middle;
+        position: relative;
+        top: -5px;
+    }
+}
+/* container */
+.container{
+    width: 95%;
+    display: flex;
+    margin-top: 110px;
+}
+
+/* main */
+
+.main{
+    width: 35%;
+    height: 550px;
+    margin: 0 10px;
+    padding: 10px;
+    background: var(--bg-card);
+    border: solid 1px var(--border-card);
+    border-radius: 20px;
+    p{
+        color: var(--text-muted);
+        letter-spacing: 2px;
+    }
+    .totall{
+        width: 91%;
+        padding: 10px;
+        margin: 5px 0;
+        border: solid 1px var(--total-filled-border);
+        border-radius: 10px;
+        background: var(--total-filled-bg);
+        display: flex;
+        justify-content: space-between;
+        #label{
+            color: var(--total-label);
+            letter-spacing: 2px;
+        }
+        #total{
+            color: var(--total-value);
+        }
+    }
+    .inputs{
+        padding: 10px;
+        width: 95%;
+        input{
+            width: 90%;
+            padding: 15px;
+            margin: 4px 0;
+            border-radius: 10px;
+            border: none;
+            background: var(--bg-input);
+            color: var(--text-input);
+            font-size: 20px;
+        }
+        .inputone{
+            display: flex;
+            gap: 5px;
+            input{
+                width: 41.9%;
+            }
+        }
+        .inputtwo{
+            display: flex;
+            gap: 5px;
+            input{
+                width: 41.9%;
+            }
+        }
+        button{
+            width: 95%;
+            margin-top: 10px;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--green-main);
+            color: var(--green-text-on-btn);
+            font-size: 20px;
+        }
+        button:hover{
+            background: var(--green-hover);
+            cursor: pointer;
+        }
+    }
+}
+
+/* nav */
+
+.container2{
+    width: 65%;
+    .navbar{
+        width: 97.5%;
+        height: 50px;
+        background: var(--bg-card);
+        border: solid 1px var(--border-card);
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        padding: 15px;
+        position: relative;
+        .s{
+            width: 70%;
+        }
+        .b{
+            width: 30%;
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+            button{
+                padding: 8px;
+                border-radius: 10px;
+                border: none;
+                background: var(--bg-btn-secondary);
+                color: var(--text-table-head);
+                cursor: pointer;
+                width: 80%;
+            }
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            padding-left: 50px;
+            border: none;
+            border-radius: 10px;
+            background: var(--bg-input);
+            font-size: 18px;
+            color: var(--text-input);
+        }
+        i{
+            position: absolute;
+            left: 30px;
+            top: 40%;
+            font-size: 20px;
+            color: var(--text-placeholder);
+        }
+    }
+}
+.table{
+    height: 480px;
+    width: 100%;
+    margin-top: 10px;
+    border: solid 1px var(--border-card);
+    border-radius: 10px;
+    background: var(--bg-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.table-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+table{
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    color: var(--text-table-head);
+    tr{
+        background: var(--bg-table-row-alt);
+    }
+    tr th{
+        color: var(--text-table-head);
+        background: var(--bg-table-head);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+}
+table tr > *:nth-child(7) 
+{
+    color: var(--table-total-text);
+}
+tbody td button{
+    width: 100%;
+}
+.hide{
+    display: none;
+}
+/* modification final */
+#Stitel:hover{
+    border: solid 1px var(--green-hover);
+}
+#Scategory:hover{
+border: solid 1px var(--green-hover);
+}
+#update{
+    color: var(--orange-update);
+    cursor: pointer;
+}
+#delete{
+    color: var(--red-delete);
+    cursor: pointer;
+}
+#deleteAll{
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--total-empty-bg);
+    color: white;
+    cursor: pointer;
+}
+#deleteAll:hover{
+    background: var(--red-delete);
+}
